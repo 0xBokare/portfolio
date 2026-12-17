@@ -3,128 +3,46 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Balaji Bokare | Security Operations Portfolio</title>
-  <meta name="description" content="Five hands-on SOC investigations by Balaji Bokare, a BCA graduate in Beed, India seeking an entry-level SOC analyst role. Explore Wazuh alerts, log evidence and triage tickets.">
-  <meta property="og:title" content="Balaji Bokare | Security Operations">
-  <meta property="og:description" content="From a missing SSH alert to a verified file change. Explore five investigations from my SOC lab.">
-  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#050607">
+  <title>Balaji Bokare · Security Operations</title>
+  <meta name="description" content="Balaji Bokare’s cybersecurity portfolio. Explore five SOC lab investigations using Wazuh, Sysmon and Suricata, with original logs and incident tickets.">
   <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
 </head>
-<body id="top">
-  <a class="skip" href="#main">Skip to content</a>
-  <header>
-    <nav aria-label="Main">
-      <a class="brand" href="#top" aria-label="Balaji Bokare home">
-        <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
-          <path fill="currentColor" d="M2 2h16a8 8 0 0 1 0 16H2zM2 20h24a7 7 0 0 1 0 14H2z"/>
-          <path stroke="white" stroke-width="3" d="M9 10h9M9 27h16"/>
-        </svg> Balaji Bokare
-      </a>
-      <a href="#projects">Investigations</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact ↓</a>
-    </nav>
-  </header>
-  <main id="main">
-    <section class="hero" aria-labelledby="name">
-      <div>
-        <p class="label">Security operations</p>
-        <h1 id="name">Balaji Bokare</h1>
-        <p class="lead">I investigate security alerts across Windows, Linux and network traffic. In my SOC lab, I trace each alert back to its source and document what the evidence supports.</p>
-        <p class="status">Open to SOC analyst internships and entry-level roles</p>
-        <div class="actions">
-          <a class="button" href="#projects">View investigations <span>↓</span></a>
-          <a class="external" href="https://www.linkedin.com/in/0xBokare/">LinkedIn</a>
-        </div>
-      </div>
-      <svg class="print" viewBox="0 0 400 400" fill="none" aria-hidden="true">
-        <defs>
-          <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse">
-            <circle cx="4" cy="4" r="1" fill="#bfcbe2"/>
-          </pattern>
-        </defs>
-        <rect width="400" height="400" fill="url(#dots)"/>
-        <path stroke="currentColor" stroke-width="2" d="M15 46V15H46M354 15H385V46M385 354V385H354M46 385H15V354"/>
-        <g id="ridges" transform="rotate(19 200 200)" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"></g>
-      </svg>
-    </section>
-    <section id="projects" aria-labelledby="cases">
-      <p class="label">SOC threat detection lab</p>
-      <div class="section-head">
-        <h2 id="cases">Investigations</h2>
-        <a class="external" href="https://github.com/0xBokare/soc-threat-detection-lab">Full lab on GitHub</a>
-      </div>
-      <p>Five controlled exercises in my home lab. Open each case to see my findings and review the original evidence.</p>
-      <details>
-        <summary><small>SOC-002</small><strong>Tracing missing SSH alerts</strong><span>Wazuh · Ubuntu</span></summary>
-        <div class="finding">
-          <p>A Windows filter hid the Ubuntu alerts in my dashboard. After clearing it, I found six results and matched one exported alert to the SSH journal. The six results alone couldn’t establish six distinct login attempts.</p>
-          <a class="external" href="https://github.com/0xBokare/soc-threat-detection-lab/blob/main/investigations/02-ssh-authentication-failures/README.md">Case evidence</a>
-          <a class="external" href="https://github.com/0xBokare/soc-threat-detection-lab/blob/main/incident-tickets/SOC-002.md">Triage ticket</a>
-        </div>
-      </details>
-      <details>
-        <summary><small>SOC-003</small><strong>Investigating a PowerShell process</strong><span>Sysmon · Windows</span></summary>
-        <div class="finding">
-          <p>I used Sysmon Event ID 1 to connect parent process 7380 to child process 7396. The command line contained my test marker, which explained why PowerShell launched during the exercise.</p>
-          <a class="external" href="https://github.com/0xBokare/soc-threat-detection-lab/blob/main/investigations/03-powershell-execution/README.md">Case evidence</a>
-          <a class="external" href="https://github.com/0xBokare/soc-threat-detection-lab/blob/main/incident-tickets/SOC-003.md">Triage ticket</a>
-        </div>
-      </details>
-      <details>
-        <summary><small>SOC-001</small><strong>Isolating ICMP echo requests</strong><span>Suricata · Network</span></summary>
-        <div class="finding">
-          <p>My initial search included unrelated stream alerts. I narrowed it to signature ID 1000001 and checked the source and destination against the Windows endpoint and Ubuntu server used in my ping test.</p>
-          <a class="external" href="https://github.com/0xBokare/soc-threat-detection-lab/blob/main/investigations/01-network-icmp-detection/README.md">Case evidence</a>
-          <a class="external" href="https://github.com/0xBokare/soc-threat-detection-lab/blob/main/incident-tickets/SOC-001.md">Triage ticket</a>
-        </div>
-      </details>
-      <details>
-        <summary><small>SOC-004</small><strong>Verifying a file change</strong><span>Wazuh · Linux</span></summary>
-        <div class="finding">
-          <p>I compared the SHA-256 hash of a 47-byte test file with the hash in the file integrity alert. The match confirmed which file Wazuh recorded under /etc.</p>
-          <a class="external" href="https://github.com/0xBokare/soc-threat-detection-lab/blob/main/investigations/04-file-integrity-monitoring/README.md">Case evidence</a>
-          <a class="external" href="https://github.com/0xBokare/soc-threat-detection-lab/blob/main/incident-tickets/SOC-004.md">Triage ticket</a>
-        </div>
-      </details>
-      <details>
-        <summary><small>SOC-005</small><strong>Reviewing two SSH alerts 80 ms apart</strong><span>Wazuh · Custom rules</span></summary>
-        <div class="finding">
-          <p>Two level-10 alerts appeared just 80 milliseconds apart. I documented the timing and left the second source unverified because the available evidence couldn’t establish a common origin.</p>
-          <a class="external" href="https://github.com/0xBokare/soc-threat-detection-lab/blob/main/investigations/05-custom-detection/README.md">Case evidence</a>
-          <a class="external" href="https://github.com/0xBokare/soc-threat-detection-lab/blob/main/incident-tickets/SOC-005.md">Triage ticket</a>
-        </div>
-      </details>
-    </section>
-    <section id="about" class="split">
-      <div>
-        <p class="label">About me</p>
-        <h2>Background</h2>
-        <p>I’m a Bachelor of Computer Applications graduate based in Beed, Maharashtra, India. I built a virtual lab to practise the decisions a first-line analyst makes each day. What triggered the alert? Which logs corroborate it? When should I escalate?</p>
-        <p>My coursework includes Google’s Foundations of Cybersecurity and Defronix Ethical Hacker Essential.</p>
-      </div>
-      <div id="skills">
-        <h3>Practical skills</h3>
-        <dl>
-          <dt>Alert triage</dt><dd>Wazuh dashboards, log correlation, incident tickets and escalation decisions</dd>
-          <dt>Endpoint monitoring</dt><dd>Windows process trees, Sysmon events, Linux authentication logs and file integrity checks</dd>
-          <dt>Network analysis</dt><dd>TCP/IP, Suricata signatures and EVE JSON logs</dd>
-        </dl>
-      </div>
-    </section>
+<body>
+  <main>
+    <a class="profile" href="https://github.com/0xBokare" aria-label="0xBokare on GitHub">
+      <span class="avatar" aria-hidden="true"></span>0xBokare
+    </a>
+    <h1>Hi, I’m Balaji Bokare.</h1>
+
+    <p>I’m a BCA graduate from Beed, India. I built a
+      <a href="https://github.com/0xBokare/soc-threat-detection-lab">SOC lab</a>
+      to practise investigating security alerts across Windows, Linux and network traffic.</p>
+
+    <p>I use <strong>Wazuh</strong> to triage alerts,
+      <a href="https://github.com/0xBokare/soc-threat-detection-lab/blob/main/investigations/03-powershell-execution/README.md">Sysmon</a>
+      to trace PowerShell processes and
+      <a href="https://github.com/0xBokare/soc-threat-detection-lab/blob/main/investigations/01-network-icmp-detection/README.md">Suricata</a>
+      to inspect network events.</p>
+
+    <p>One puzzle I enjoyed solving was why
+      <a href="https://github.com/0xBokare/soc-threat-detection-lab/blob/main/demo/README.md">failed SSH logins</a>
+      appeared in Ubuntu’s logs but were missing from my dashboard. A Windows filter had hidden six results. I cleared it, matched an alert to the journal and
+      <a href="https://github.com/0xBokare/soc-threat-detection-lab/blob/main/incident-tickets/SOC-002.md">wrote up the evidence</a>.</p>
+
+    <!-- Optional social stats. Replace both placeholders before enabling.
+    <p>GitHub followers · <span>GITHUB_COUNT</span>
+       X followers · <span>X_COUNT</span></p>
+    -->
+
+    <p>I’m looking for a <strong>SOC analyst internship</strong> or junior role.
+      Reach me at <a href="mailto:l1acker03@gmail.com">l1acker03@gmail.com</a>.</p>
+
+    <footer>
+      <a href="https://github.com/0xBokare">GitHub</a>
+      <a href="https://www.linkedin.com/in/0xBokare/">LinkedIn</a>
+      <a href="https://github.com/0xBokare/soc-threat-detection-lab#investigations">All five cases</a>
+    </footer>
   </main>
-  <footer id="contact">
-    <div>
-      <p class="label">Contact</p>
-      <h2>Get in touch</h2>
-      <p>I’m looking for an internship or junior role on a security operations team.</p>
-      <div class="actions">
-        <a class="external" href="mailto:l1acker03@gmail.com">l1acker03@gmail.com</a>
-        <a class="external" href="https://www.linkedin.com/in/0xBokare/">LinkedIn</a>
-        <a class="external" href="https://github.com/0xBokare">GitHub</a>
-      </div>
-    </div>
-  </footer>
 </body>
 </html>
