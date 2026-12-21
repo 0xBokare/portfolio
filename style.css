@@ -27,18 +27,37 @@ main {
 .banner { display: block; width: 100% }
 .content { padding: 0 clamp(1rem, 5vw, 1.75rem) 1.25rem }
 header { display: flex; align-items: flex-end; gap: 1rem; margin-top: -1rem }
-img {
+.portrait {
   border-radius: 50%;
   outline: 5px solid #111520;
   background: #232939;
-  object-fit: cover;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 80px;
+  height: 80px;
+  position: relative;
+  font: bold 1.4rem ui-monospace, monospace;
+  color: var(--mint);
 }
-header p, h2, nav { font-family: ui-monospace, 'Liberation Mono', monospace }
+.portrait::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: url("https://avatars.githubusercontent.com/u/165555259?v=4&s=192") center/cover;
+}
+h2, nav, header a { font-family: ui-monospace, 'Liberation Mono', monospace }
 h1 { font-size: 1.65rem; line-height: 1.25; letter-spacing: -.04em; margin: 0 }
 p { color: var(--muted); margin: 0 }
-header p { font-size: .87rem }
-.role { color: var(--mint); font-size: .9rem; margin-top: 1.1rem; font-weight: 500 }
-.bio { margin: .45rem 0 1.4rem; color: #c9d0dc; font-size: .96rem }
+header p { font-size: .9rem; color: #d3daea }
+header p span { margin-inline: .2rem }
+header a { color: var(--mint); font-size: .85rem }
+header a:hover { text-decoration: underline }
+footer { border-top: 2px dotted var(--line); padding-top: 1rem }
+.role { display: flex; align-items: baseline; gap: .65rem; color: #dce6ee; font-size: .88rem }
+.role::before { content: ""; flex: none; width: 7px; height: 7px; background: var(--mint); border-radius: 50% }
+.bio { margin: 1.25rem 0 1.4rem; color: #c9d0dc; font-size: .96rem }
 h2 {
   font-size: .76rem;
   text-transform: uppercase;
@@ -66,12 +85,12 @@ strong { display: block; color: #f1f4fb; font-size: 1rem; margin-bottom: .18rem;
 .project span:last-child { font-size: 1rem }
 details, article > .resources { margin-left: 2.25rem }
 details, .resources { font-size: .85rem; margin-top: .45rem }
-summary { cursor: pointer; color: var(--mint); padding-block: .15rem }
+summary { cursor: pointer; color: #c9d0dc; padding-block: .15rem }
 summary:hover { text-decoration: underline }
 details p { margin-top: .45rem; color: #c9d0dc }
 .resources { display: flex; flex-wrap: wrap; gap: .3rem 1rem }
 .resources a { color: #c6bfff; text-decoration: underline; text-underline-offset: .22em; padding-block: .15rem }
-details .resources a { color: var(--mint) }
+article:first-of-type .resources a { color: var(--mint) }
 .resources a:hover { color: white }
 nav {
   display: flex;
@@ -79,7 +98,6 @@ nav {
   justify-content: space-between;
   gap: .5rem .3rem;
   padding-top: .85rem;
-  border-top: 2px dotted var(--line);
   color: #cfdaeb;
   font-size: .78rem;
 }
@@ -99,7 +117,7 @@ nav svg {
   width: 16px;
   height: 16px;
   fill: currentColor;
-  color: #b9adff;
+  color: #c6ccde;
 }
 nav a:is(:hover,:focus-visible) svg { color: var(--mint) }
 nav a:is(:hover,:focus-visible), .project:is(:hover,:focus-visible) strong { color: var(--mint); text-decoration: underline; text-underline-offset: .24em }
@@ -111,6 +129,9 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--mint); outline
   .project { gap: .55rem }
   details, article > .resources { margin-left: 1.95rem }
   header { gap: .75rem }
-  img { width: 72px; height: 72px }
+  .portrait { width: 64px; height: 64px }
+  header { margin-top: 0; align-items: center; padding-top: 1rem }
+  header p span { display: none }
+  header a { display: block }
   h1 { font-size: 1.4rem }
 }
