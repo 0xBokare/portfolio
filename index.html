@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0c0f17">
-  <title>0xBokare · Balaji Bokare</title>
-  <meta name="description" content="Balaji Bokare’s cybersecurity portfolio. Explore my SOC Threat Detection Lab and Bowl browser.">
-  <link rel="stylesheet" href="style.css?v=2">
+  <title>Balaji Bokare · SOC Analyst Portfolio</title>
+  <meta name="description" content="Explore Balaji Bokare’s security operations portfolio, including five SOC lab investigations, incident tickets and the Bowl browser.">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
   <main>
@@ -46,30 +46,47 @@
       <header>
         <img src="https://avatars.githubusercontent.com/u/165555259?v=4&amp;s=192" width="80" height="80" alt="Balaji Bokare">
         <div>
-          <h1>0xBokare</h1>
-          <p>Balaji Bokare</p>
+          <h1>Balaji Bokare</h1>
+          <p>@0xBokare</p>
         </div>
       </header>
-      <p class="bio">I focus on security operations and browser automation. I use Wazuh, Sysmon and Suricata to investigate endpoint and network activity.</p>
+      <p class="role">Open to SOC analyst internships and junior roles</p>
+      <p class="bio">In my lab, I triage Wazuh alerts and check Sysmon logs and Suricata network events to decide when to escalate.</p>
       <section aria-labelledby="projects">
-        <h2 id="projects">Projects</h2>
-        <a class="project" href="https://github.com/0xBokare/soc-threat-detection-lab">
-          <svg viewBox="0 0 16 16" aria-hidden="true">
-            <path fill="currentColor" d="M6 1h4v1h3v1h2v6h-1v2h-2v2h-2v1H9v1H7v-1H6v-1H4v-2H2V9H1V3h2V2h3Z"/>
-            <path fill="#17262c" d="M3 7h3V5h2v2h1v2h1V7h3v1h-2v2H8V8H7V7H6v1H3Z"/>
-          </svg>
-          <span><strong>SOC Threat Detection Lab</strong>I investigated five security alerts, reviewed the underlying logs and documented each case in an incident ticket.</span>
-          <span aria-hidden="true">↗</span>
-        </a>
-        <a class="project" href="https://github.com/0xBokare/Bowl">
-          <svg viewBox="0 0 16 16" aria-hidden="true">
-            <path fill="currentColor" d="M1 3h14v1h1v9h-1v1H1v-1H0V4h1Z"/>
-            <path fill="#232039" d="M1 6h14v7H1zM2 4h1v1H2zM4 4h1v1H4z"/>
-            <path fill="currentColor" d="M3 7h1v1H3zM4 8h1v1H4zM5 9h1v1H5zM4 10h1v1H4zM3 11h1v1H3zM7 11h4v1H7z"/>
-          </svg>
-          <span><strong>Bowl</strong>I built a Chromium browser for Linux with a terminal and workflow editor for web automation.</span>
-          <span aria-hidden="true">↗</span>
-        </a>
+        <h2 id="projects">Selected work</h2>
+        <article>
+          <a class="project" href="https://github.com/0xBokare/soc-threat-detection-lab">
+            <svg width="22" height="22" viewBox="0 0 16 16" aria-hidden="true">
+              <path fill="currentColor" d="M6 1h4v1h3v1h2v6h-1v2h-2v2h-2v1H9v1H7v-1H6v-1H4v-2H2V9H1V3h2V2h3Z"/>
+              <path fill="#17262c" d="M3 7h3V5h2v2h1v2h1V7h3v1h-2v2H8V8H7V7H6v1H3Z"/>
+            </svg>
+            <span><strong>SOC Threat Detection Lab</strong>I documented five investigations across Windows, Linux and network traffic, each with an incident ticket.</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <details>
+            <summary>Case note · Nested PowerShell</summary>
+            <p>PowerShell launched a second PowerShell process. I used Sysmon Event ID 1 to trace the parent and child, then matched the command to my test marker. I closed the alert as authorized lab activity.</p>
+            <div class="resources">
+              <a href="https://github.com/0xBokare/soc-threat-detection-lab/blob/main/investigations/03-powershell-execution/README.md">Investigation</a>
+              <a href="https://github.com/0xBokare/soc-threat-detection-lab/blob/main/incident-tickets/SOC-003.md">Ticket SOC-003</a>
+            </div>
+          </details>
+        </article>
+        <article>
+          <a class="project" href="https://github.com/0xBokare/Bowl">
+            <svg width="22" height="22" viewBox="0 0 16 16" aria-hidden="true">
+              <path fill="currentColor" d="M1 3h14v1h1v9h-1v1H1v-1H0V4h1Z"/>
+              <path fill="#232039" d="M1 6h14v7H1zM2 4h1v1H2zM4 4h1v1H4z"/>
+              <path fill="currentColor" d="M3 7h1v1H3zM4 8h1v1H4zM5 9h1v1H5zM4 10h1v1H4zM3 11h1v1H3zM7 11h4v1H7z"/>
+            </svg>
+            <span><strong>Bowl Browser</strong>I built a Chromium browser for Linux with tools to inspect network requests and automate browser tasks.</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <div class="resources">
+            <a href="https://github.com/0xBokare/Bowl/blob/main/docs/network-inspector.md">Network inspector</a>
+            <a href="https://github.com/0xBokare/Bowl/blob/main/SECURITY.md">Security policy</a>
+          </div>
+        </article>
       </section>
       <!-- Optional stats: GitHub followers · GITHUB_COUNT | X followers · X_COUNT -->
       <nav aria-label="Profiles and contact">
@@ -78,6 +95,12 @@
             <path d="M2 1h2v1h2v1h4V2h2V1h2v5h1v4h-1v1h-2v1h-2v4H6v-2H3v-1H2v-2H0v-1h3v1h1v1h2v-1H3v-1H2V9H1V6h1Z M4 6v3h2V6Z M10 6v3h2V6Z"/>
           </svg>
           GitHub
+        </a>
+        <a href="https://www.linkedin.com/in/0xBokare/">
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M1 1h3v3H1zM1 6h3v9H1zM6 6h3v1h1V6h4v1h1v8h-3V9H9v6H6z"/>
+          </svg>
+          LinkedIn
         </a>
         <a href="https://tryhackme.com/p/0xBokare">
           <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill-rule="evenodd">
