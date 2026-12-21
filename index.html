@@ -6,11 +6,12 @@
   <meta name="theme-color" content="#0c0f17">
   <title>Balaji Bokare · SOC Analyst Portfolio</title>
   <meta name="description" content="Explore Balaji Bokare’s security operations portfolio, including five SOC lab investigations, incident tickets and the Bowl browser.">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
+  <script defer src="projects.js"></script>
 </head>
 <body>
   <main>
-    <svg class="banner" viewBox="0 0 240 48" aria-hidden="true" shape-rendering="crispEdges">
+    <svg class="banner" viewBox="0 0 240 48" preserveAspectRatio="xMidYMid slice" aria-hidden="true" shape-rendering="crispEdges">
       <defs>
         <linearGradient id="night" x2="0" y2="1">
           <stop stop-color="#171d3c"/><stop offset="1" stop-color="#544e93"/>
@@ -50,46 +51,73 @@
           <p>Security Operations <span>·</span> <a href="https://github.com/0xBokare">@0xBokare</a></p>
         </div>
       </header>
-      <p class="bio">I triage Wazuh alerts in my SOC lab. I use Sysmon to trace Windows processes and Suricata to check network activity before deciding whether to escalate.</p>
-      <section aria-labelledby="projects">
-        <h2 id="projects">Selected work</h2>
-        <article>
-          <a class="project" href="https://github.com/0xBokare/soc-threat-detection-lab">
+      <p class="bio">I triage Wazuh alerts and investigate endpoint and network activity with Sysmon and Suricata.</p>
+      <section aria-label="Selected projects">
+        <article aria-label="SOC Threat Detection Lab" aria-roledescription="carousel">
+          <div class="heading">
             <svg width="22" height="22" viewBox="0 0 16 16" aria-hidden="true">
               <path fill="currentColor" d="M6 1h4v1h3v1h2v6h-1v2h-2v2h-2v1H9v1H7v-1H6v-1H4v-2H2V9H1V3h2V2h3Z"/>
               <path fill="#17262c" d="M3 7h3V5h2v2h1v2h1V7h3v1h-2v2H8V8H7V7H6v1H3Z"/>
             </svg>
-            <span><strong>SOC Threat Detection Lab</strong>Five lab investigations covering PowerShell execution, SSH failures, network traffic and file integrity.</span>
-            <span aria-hidden="true">↗</span>
-          </a>
-          <div class="resources">
-            <a href="https://github.com/0xBokare/soc-threat-detection-lab/blob/main/investigations/03-powershell-execution/README.md">PowerShell investigation</a>
-            <a href="https://github.com/0xBokare/soc-threat-detection-lab/blob/main/incident-tickets/SOC-003.md">Incident ticket</a>
+            <h2>SOC Threat Detection Lab</h2>
+            <div class="controls" hidden>
+              <button type="button" aria-label="Previous SOC lab page">‹</button>
+              <span class="count" aria-live="polite" aria-atomic="true">1 / 4</span>
+              <button type="button" aria-label="Next SOC lab page">›</button>
+            </div>
           </div>
-          <details>
-            <summary>Why I closed the PowerShell alert</summary>
-            <p>Sysmon Event ID 1 showed one PowerShell process starting another. The child’s command line contained the marker from my test. I closed the alert as authorized lab activity.</p>
-          </details>
+          <div class="deck">
+            <div class="sheet">
+              <p>Five investigations across Windows, Linux and network traffic.</p>
+              <a href="https://github.com/0xBokare/soc-threat-detection-lab">Explore lab ↗</a>
+            </div>
+            <div class="sheet">
+              <p>I traced a PowerShell process to its parent with Sysmon Event ID 1.</p>
+              <a href="https://github.com/0xBokare/soc-threat-detection-lab/blob/main/investigations/03-powershell-execution/README.md">View evidence ↗</a>
+            </div>
+            <div class="sheet">
+              <p>The command matched my test marker. I closed the alert as authorized activity.</p>
+              <a href="https://github.com/0xBokare/soc-threat-detection-lab/blob/main/incident-tickets/SOC-003.md">Read ticket ↗</a>
+            </div>
+            <div class="sheet">
+              <p>I isolated ICMP echo requests using a custom Suricata signature.</p>
+              <a href="https://github.com/0xBokare/soc-threat-detection-lab/blob/main/investigations/01-network-icmp-detection/README.md">View case ↗</a>
+            </div>
+          </div>
         </article>
-        <article>
-          <a class="project" href="https://github.com/0xBokare/Bowl">
+        <article aria-label="Bowl Browser" aria-roledescription="carousel">
+          <div class="heading">
             <svg width="22" height="22" viewBox="0 0 16 16" aria-hidden="true">
               <path fill="currentColor" d="M1 3h14v1h1v9h-1v1H1v-1H0V4h1Z"/>
               <path fill="#232039" d="M1 6h14v7H1zM2 4h1v1H2zM4 4h1v1H4z"/>
               <path fill="currentColor" d="M3 7h1v1H3zM4 8h1v1H4zM5 9h1v1H5zM4 10h1v1H4zM3 11h1v1H3zM7 11h4v1H7z"/>
             </svg>
-            <span><strong>Bowl Browser</strong>A Chromium browser I built for Linux to inspect network requests and automate workflows.</span>
-            <span aria-hidden="true">↗</span>
-          </a>
-          <div class="resources">
-            <a href="https://github.com/0xBokare/Bowl/blob/main/docs/network-inspector.md">Network inspector</a>
-            <a href="https://github.com/0xBokare/Bowl/blob/main/SECURITY.md">Security policy</a>
+            <h2>Bowl Browser</h2>
+            <div class="controls" hidden>
+              <button type="button" aria-label="Previous Bowl page">‹</button>
+              <span class="count" aria-live="polite" aria-atomic="true">1 / 3</span>
+              <button type="button" aria-label="Next Bowl page">›</button>
+            </div>
+          </div>
+          <div class="deck">
+            <div class="sheet">
+              <p>A Linux browser I built with Chromium, a terminal and a workflow editor.</p>
+              <a href="https://github.com/0xBokare/Bowl">Explore Bowl ↗</a>
+            </div>
+            <div class="sheet">
+              <p>The network inspector filters requests by method, status and resource type.</p>
+              <a href="https://github.com/0xBokare/Bowl/blob/main/docs/network-inspector.md">View guide ↗</a>
+            </div>
+            <div class="sheet">
+              <p>I documented the alpha’s security limits and how to report vulnerabilities.</p>
+              <a href="https://github.com/0xBokare/Bowl/blob/main/SECURITY.md">Security policy ↗</a>
+            </div>
           </div>
         </article>
       </section>
       <!-- Optional stats: GitHub followers · GITHUB_COUNT | X followers · X_COUNT -->
       <footer>
-        <p class="role">Open to SOC analyst internships and junior roles</p>
+        <p class="role">Open to SOC internships and junior analyst roles</p>
         <nav aria-label="Profiles and contact">
           <a href="https://github.com/0xBokare">
             <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill-rule="evenodd">
