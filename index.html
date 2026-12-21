@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0c0f17">
-  <title>Balaji Bokare · SOC Analyst Portfolio</title>
-  <meta name="description" content="Explore Balaji Bokare’s security operations portfolio, including five SOC lab investigations, incident tickets and the Bowl browser.">
-  <link rel="stylesheet" href="style.css?v=5">
-  <script defer src="projects.js"></script>
+  <title>0xBokare · SOC Analyst Portfolio</title>
+  <meta name="description" content="Explore 0xBokare’s security operations portfolio, including five SOC lab investigations, incident tickets and the Bowl browser.">
+  <link rel="stylesheet" href="style.css?v=6">
+  <script defer src="projects.js?v=6"></script>
 </head>
 <body>
   <main>
@@ -45,10 +45,12 @@
     </svg>
     <div class="content">
       <header>
-        <span class="portrait" aria-hidden="true">BB</span>
+        <a class="portrait" href="https://github.com/0xBokare" aria-label="0xBokare on GitHub">
+          <img src="https://avatars.githubusercontent.com/u/165555259?v=4&amp;s=192" width="66" height="66" alt="">
+        </a>
         <div>
-          <h1>Balaji Bokare</h1>
-          <p>Security Operations <span>·</span> <a href="https://github.com/0xBokare">@0xBokare</a></p>
+          <h1>0xBokare</h1>
+          <p>Security Operations <span aria-hidden="true">·</span> <a id="training" href="https://tryhackme.com/p/0xBokare">TryHackMe<span id="ranking"></span></a></p>
         </div>
       </header>
       <p class="bio">I triage Wazuh alerts and investigate endpoint and network activity with Sysmon and Suricata.</p>
@@ -68,19 +70,19 @@
           </div>
           <div class="deck">
             <div class="sheet">
-              <p>Five investigations across Windows, Linux and network traffic.</p>
+              <p>Five lab investigations with raw alerts, timelines and incident tickets.</p>
               <a href="https://github.com/0xBokare/soc-threat-detection-lab">Explore lab ↗</a>
             </div>
             <div class="sheet">
-              <p>I traced a PowerShell process to its parent with Sysmon Event ID 1.</p>
+              <p>Sysmon Event ID 1 linked PowerShell PID 7380 to its child process, PID 7396.</p>
               <a href="https://github.com/0xBokare/soc-threat-detection-lab/blob/main/investigations/03-powershell-execution/README.md">View evidence ↗</a>
             </div>
             <div class="sheet">
-              <p>The command matched my test marker. I closed the alert as authorized activity.</p>
+              <p>I closed the PowerShell alert after matching the command to my lab test.</p>
               <a href="https://github.com/0xBokare/soc-threat-detection-lab/blob/main/incident-tickets/SOC-003.md">Read ticket ↗</a>
             </div>
             <div class="sheet">
-              <p>I isolated ICMP echo requests using a custom Suricata signature.</p>
+              <p>I filtered on Suricata SID 1000001 to isolate ICMP echo requests.</p>
               <a href="https://github.com/0xBokare/soc-threat-detection-lab/blob/main/investigations/01-network-icmp-detection/README.md">View case ↗</a>
             </div>
           </div>
@@ -101,7 +103,7 @@
           </div>
           <div class="deck">
             <div class="sheet">
-              <p>A Linux browser I built with Chromium, a terminal and a workflow editor.</p>
+              <p>I built Bowl for Linux to inspect web traffic and automate tasks in Chromium.</p>
               <a href="https://github.com/0xBokare/Bowl">Explore Bowl ↗</a>
             </div>
             <div class="sheet">
@@ -109,7 +111,7 @@
               <a href="https://github.com/0xBokare/Bowl/blob/main/docs/network-inspector.md">View guide ↗</a>
             </div>
             <div class="sheet">
-              <p>I documented the alpha’s security limits and how to report vulnerabilities.</p>
+              <p>Bowl is an unsigned Linux alpha. I recommend testing with disposable profiles.</p>
               <a href="https://github.com/0xBokare/Bowl/blob/main/SECURITY.md">Security policy ↗</a>
             </div>
           </div>
@@ -119,41 +121,35 @@
       <footer>
         <p class="role">Open to SOC internships and junior analyst roles</p>
         <nav aria-label="Profiles and contact">
-          <a href="https://github.com/0xBokare">
-            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill-rule="evenodd">
+          <a href="https://github.com/0xBokare" aria-label="GitHub" title="GitHub">
+            <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" fill-rule="evenodd">
               <path d="M2 1h2v1h2v1h4V2h2V1h2v5h1v4h-1v1h-2v1h-2v4H6v-2H3v-1H2v-2H0v-1h3v1h1v1h2v-1H3v-1H2V9H1V6h1Z M4 6v3h2V6Z M10 6v3h2V6Z"/>
             </svg>
-            GitHub
           </a>
-          <a href="https://www.linkedin.com/in/0xBokare/">
-            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+          <a href="https://www.linkedin.com/in/0xBokare/" aria-label="LinkedIn" title="LinkedIn">
+            <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true">
               <path d="M1 1h3v3H1zM1 6h3v9H1zM6 6h3v1h1V6h4v1h1v8h-3V9H9v6H6z"/>
             </svg>
-            LinkedIn
           </a>
-          <a href="https://tryhackme.com/p/0xBokare">
-            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill-rule="evenodd">
+          <a href="https://tryhackme.com/p/0xBokare" aria-label="TryHackMe" title="TryHackMe">
+            <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" fill-rule="evenodd">
               <path d="M1 6h2V4h2V2h5v1h2v2h2v2h2v5h-2v2H2v-2H0V7h1Z M2 8v4h12V8h-2V6h-2V4H6v2H5v2Z M5 9h1v2H5Z M8 8h1v3H8Z M11 9h1v2h-1Z"/>
             </svg>
-            TryHackMe
           </a>
-          <a href="https://www.instagram.com/0xBokare/">
-            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill-rule="evenodd">
+          <a href="https://www.instagram.com/0xBokare/" aria-label="Instagram" title="Instagram">
+            <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" fill-rule="evenodd">
               <path d="M3 0h10v1h2v2h1v10h-1v2h-2v1H3v-1H1v-2H0V3h1V1h2Z M3 2v1H2v10h1v1h10v-1h1V3h-1V2Z M6 4h4v1h1v1h1v4h-1v1h-1v1H6v-1H5v-1H4V6h1V5h1Z M6 6v4h4V6Z M11 3h2v2h-2Z"/>
             </svg>
-            Instagram
           </a>
-          <a href="https://x.com/0xBokare">
-            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill-rule="evenodd">
+          <a href="https://x.com/0xBokare" aria-label="X" title="X">
+            <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" fill-rule="evenodd">
               <path d="M0 1h5l4 5 4-5h3l-6 7 6 7h-5L7 10l-4 5H0l6-7Z M3 2l9 12h1L4 2Z"/>
             </svg>
-            X
           </a>
-          <a href="mailto:l1acker03@gmail.com">
-            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill-rule="evenodd">
+          <a href="mailto:l1acker03@gmail.com" aria-label="Email" title="Email">
+            <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" fill-rule="evenodd">
               <path d="M0 2h16v12H0Z M3 4l5 4 5-4Z M2 6v6h12V6l-6 5Z"/>
             </svg>
-            Email
           </a>
         </nav>
       </footer>
