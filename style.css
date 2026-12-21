@@ -7,6 +7,7 @@
   font: 100%/1.55 system-ui, sans-serif;
   background: #0c0f17 radial-gradient(#232937 .8px, transparent 1px) center / 16px 16px;
 }
+html { overflow-x: clip }
 body {
   margin: 0;
   min-height: 100vh;
@@ -17,42 +18,25 @@ body {
 main {
   width: min(28rem, 91vw);
   margin-block: 1rem;
-  overflow: hidden;
   overflow-wrap: anywhere;
   background: #111520;
   border: 1px solid var(--line);
   border-radius: 16px;
   box-shadow: 0 16px 42px #0004;
 }
-.banner { display: block; width: 100%; height: 4.25rem; object-fit: cover }
+.banner { display: block; width: 100%; height: 4.25rem; border-radius: 15px 15px 0 0 }
 .content { padding: 0 clamp(1rem, 5vw, 1.35rem) .75rem }
 header { display: flex; align-items: flex-end; gap: 1rem; margin-top: -1rem }
-.portrait {
-  border-radius: 50%;
-  outline: 5px solid #111520;
-  background: #232939;
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 66px;
-  height: 66px;
-  position: relative;
-  font: bold 1.4rem ui-monospace, monospace;
-  color: var(--mint);
-}
-.portrait::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: url("https://avatars.githubusercontent.com/u/165555259?v=4&s=192") center/cover;
-}
+.portrait, .portrait img { display: block; border-radius: 50% }
+.portrait { flex: none; outline: 4px solid #111520; background: #232939 }
+.portrait img { object-fit: cover }
+.portrait:focus-visible { outline-color: var(--mint) }
 .count, nav, header a { font-family: ui-monospace, 'Liberation Mono', monospace }
 h1 { font-size: 1.4rem; line-height: 1.25; letter-spacing: -.04em; margin: 0 }
 p { color: var(--muted); margin: 0 }
-header p { font-size: .9rem; color: #d3daea }
-header p span { margin-inline: .2rem }
-header a { color: var(--mint); font-size: .85rem }
+header p { font-size: .82rem; color: #d3daea }
+header p > span { margin-inline: .2rem }
+header a { color: var(--mint); font-size: .8rem }
 header a:hover { text-decoration: underline }
 footer { border-top: 2px dotted var(--line); padding-top: .75rem }
 .role { display: flex; align-items: baseline; gap: .65rem; color: #dce6ee; font-size: .88rem }
@@ -79,7 +63,7 @@ button {
   padding: 0 0 4px;
 }
 button:hover { background: #242d40 }
-.deck { border-radius: 9px; background: #090e18; overflow: hidden }
+.deck { position: relative; perspective: 850px }
 .sheet {
   padding: .58rem .8rem;
   font-size: .86rem;
@@ -101,50 +85,35 @@ button:hover { background: #242d40 }
   touch-action: pan-y pinch-zoom;
   user-select: none;
   cursor: grab;
-  isolation: isolate;
+  transform-style: preserve-3d;
 }
-.ready .sheet { grid-area: 1 / 1; visibility: hidden; transform-origin: 50% 110% }
+.ready .sheet { grid-area: 1 / 1; visibility: hidden; transform-origin: center; backface-visibility: hidden }
 .ready .active { visibility: visible }
 .dragging .under { visibility: visible }
-.dragging .active { z-index: 1 }
+.dragging .active { z-index: 2; box-shadow: 0 16px 28px #0006 }
+.deck.dragging, .deck.throwing { z-index: 5 }
 .deck.dragging { cursor: grabbing }
 nav {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: .5rem .3rem;
-  padding-top: .6rem;
-  color: #cfdaeb;
-  font-size: .78rem;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  margin-top: .35rem;
 }
 nav a {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: .3rem;
-  min-width: 44px;
-  min-height: 48px;
-  padding: .2rem 0;
-}
-nav svg {
-  display: block;
-  flex: none;
-  width: 16px;
-  height: 16px;
-  fill: currentColor;
+  display: grid;
+  place-items: center;
+  min-height: 36px;
+  border-radius: 6px;
   color: #c6ccde;
 }
-nav a:is(:hover,:focus-visible) svg { color: var(--mint) }
-nav a:is(:hover,:focus-visible) { color: var(--mint); text-decoration: underline; text-underline-offset: .24em }
-a:focus-visible, button:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px }
-@media (max-width: 27rem) {
-  nav { display: grid; grid-template-columns: repeat(3, 1fr); gap: .15rem }
+nav svg { display: block; width: 15px; height: 15px; fill: currentColor }
+nav a:is(:hover,:focus-visible) { color: var(--mint); background: #202738 }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px }
+@media (max-width: 26rem) {
+  header { gap: .7rem; align-items: center; margin-top: .5rem }
+  header p > span { display: none }
+  #training { display: block }
+  .portrait img { width: 56px; height: 56px }
   .heading { gap: .35rem }
   h2 { font-size: .87rem }
-  header { gap: .7rem; align-items: center; margin-top: .5rem }
-  header p span { display: none }
-  header a { display: block }
-  .portrait { width: 56px; height: 56px }
   .role { font-size: .8rem }
 }
