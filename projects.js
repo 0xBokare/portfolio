@@ -122,28 +122,29 @@ function setupProject(article) {
 
 document.querySelectorAll('article').forEach(setupProject);
 
-// A percentile is distinct from a leaderboard position. Never infer it from rank.
-async function loadRanking() {
+// Keep the repository links usable if GitHub is offline or rate limited.
+async function loadStats(sheet) {
+  const repo = '0xBokare/' + sheet.dataset.repo;
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 5000);
   try {
-    const response = await fetch('https://tryhackme.com/api/v2/public-profile?username=0xBokare', {
+    const response = await fetch('https://api.github.com/repos/' + repo, {
       credentials: 'omit', referrerPolicy: 'no-referrer', signal: controller.signal
     });
     if (!response.ok) return;
-    const { data } = await response.json();
-    if (data?.username?.toLowerCase() !== '0xbokare') return;
-    const value = String(data.topPercentage ?? '').trim().replace(/%$/, '');
-    if (!/^\d{1,3}(?:\.\d+)?$/.test(value)) return;
-    const percent = Number(value);
-    if (percent > 0 && percent <= 100) {
-      document.getElementById('ranking').textContent = ' Top ' + percent + '%';
+    const data = await response.json();
+    if (data.full_name !== repo) return;
+    for (const [key, count] of [['star', data.stargazers_count], ['fork', data.forks_count]]) {
+      if (Number.isSafeInteger(count) && count >= 0) {
+        const label = count === 1 ? key : key + 's';
+        sheet.querySelector('[data-' + key + 's]').textContent = count.toLocaleString('en-US') + ' ' + label;
+      }
     }
   } catch {
-    // The profile link remains useful offline and when cross-origin reads are blocked.
+    // Keep the original labels if the request fails.
   } finally {
     clearTimeout(timer);
   }
 }
 
-loadRanking();
+document.querySelectorAll('[data-repo]').forEach(loadStats);
