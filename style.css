@@ -15,7 +15,7 @@ body {
   place-items: center;
 }
 main {
-  width: min(29rem, 91vw);
+  width: min(32rem, 91vw);
   margin-block: 2rem;
   overflow: hidden;
   overflow-wrap: anywhere;
@@ -33,11 +33,12 @@ img {
   background: #232939;
   object-fit: cover;
 }
-h1, h2, nav { font-family: ui-monospace, 'Liberation Mono', monospace }
+header p, h2, nav { font-family: ui-monospace, 'Liberation Mono', monospace }
 h1 { font-size: 1.65rem; line-height: 1.25; letter-spacing: -.04em; margin: 0 }
 p { color: var(--muted); margin: 0 }
-header p { font-size: .92rem }
-.bio { margin: 1.3rem 0 1.5rem; color: #c9d0dc; font-size: .96rem }
+header p { font-size: .87rem }
+.role { color: var(--mint); font-size: .9rem; margin-top: 1.1rem; font-weight: 500 }
+.bio { margin: .45rem 0 1.4rem; color: #c9d0dc; font-size: .96rem }
 h2 {
   font-size: .76rem;
   text-transform: uppercase;
@@ -56,13 +57,22 @@ a { color: inherit; text-decoration: none }
   gap: .85rem;
   color: var(--muted);
   font-size: .89rem;
-  padding-block: 1rem;
 }
-.project + .project { border-top: 1px solid #262d3c }
+article { padding-block: 1rem }
+article + article { border-top: 1px solid #262d3c }
 .project svg { width: 100%; margin-top: .16rem; color: var(--mint); shape-rendering: crispEdges }
-.project + .project svg { color: #b9adff }
+article + article .project svg { color: #b9adff }
 strong { display: block; color: #f1f4fb; font-size: 1rem; margin-bottom: .18rem; font-weight: 600 }
 .project span:last-child { font-size: 1rem }
+details, article > .resources { margin-left: 2.25rem }
+details, .resources { font-size: .85rem; margin-top: .45rem }
+summary { cursor: pointer; color: var(--mint); padding-block: .15rem }
+summary:hover { text-decoration: underline }
+details p { margin-top: .45rem; color: #c9d0dc }
+.resources { display: flex; flex-wrap: wrap; gap: .3rem 1rem }
+.resources a { color: #c6bfff; text-decoration: underline; text-underline-offset: .22em; padding-block: .15rem }
+details .resources a { color: var(--mint) }
+.resources a:hover { color: white }
 nav {
   display: flex;
   flex-wrap: wrap;
@@ -93,9 +103,13 @@ nav svg {
 }
 nav a:is(:hover,:focus-visible) svg { color: var(--mint) }
 nav a:is(:hover,:focus-visible), .project:is(:hover,:focus-visible) strong { color: var(--mint); text-decoration: underline; text-underline-offset: .24em }
-a:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px }
+@media (max-width: 29rem) {
+  nav { display: grid; grid-template-columns: repeat(3, 1fr) }
+}
 @media (max-width: 24rem) {
-  nav { justify-content: center; gap: .6rem 1.4rem }
+  .project { gap: .55rem }
+  details, article > .resources { margin-left: 1.95rem }
   header { gap: .75rem }
   img { width: 72px; height: 72px }
   h1 { font-size: 1.4rem }
