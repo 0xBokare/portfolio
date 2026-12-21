@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0c0f17">
   <title>Balaji Bokare · SOC Analyst Portfolio</title>
   <meta name="description" content="Explore Balaji Bokare’s security operations portfolio, including five SOC lab investigations, incident tickets and the Bowl browser.">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
   <main>
@@ -44,14 +44,13 @@
     </svg>
     <div class="content">
       <header>
-        <img src="https://avatars.githubusercontent.com/u/165555259?v=4&amp;s=192" width="80" height="80" alt="Balaji Bokare">
+        <span class="portrait" aria-hidden="true">BB</span>
         <div>
           <h1>Balaji Bokare</h1>
-          <p>@0xBokare</p>
+          <p>Security Operations <span>·</span> <a href="https://github.com/0xBokare">@0xBokare</a></p>
         </div>
       </header>
-      <p class="role">Open to SOC analyst internships and junior roles</p>
-      <p class="bio">In my lab, I triage Wazuh alerts and check Sysmon logs and Suricata network events to decide when to escalate.</p>
+      <p class="bio">I triage Wazuh alerts in my SOC lab. I use Sysmon to trace Windows processes and Suricata to check network activity before deciding whether to escalate.</p>
       <section aria-labelledby="projects">
         <h2 id="projects">Selected work</h2>
         <article>
@@ -60,16 +59,16 @@
               <path fill="currentColor" d="M6 1h4v1h3v1h2v6h-1v2h-2v2h-2v1H9v1H7v-1H6v-1H4v-2H2V9H1V3h2V2h3Z"/>
               <path fill="#17262c" d="M3 7h3V5h2v2h1v2h1V7h3v1h-2v2H8V8H7V7H6v1H3Z"/>
             </svg>
-            <span><strong>SOC Threat Detection Lab</strong>I documented five investigations across Windows, Linux and network traffic, each with an incident ticket.</span>
+            <span><strong>SOC Threat Detection Lab</strong>Five lab investigations covering PowerShell execution, SSH failures, network traffic and file integrity.</span>
             <span aria-hidden="true">↗</span>
           </a>
+          <div class="resources">
+            <a href="https://github.com/0xBokare/soc-threat-detection-lab/blob/main/investigations/03-powershell-execution/README.md">PowerShell investigation</a>
+            <a href="https://github.com/0xBokare/soc-threat-detection-lab/blob/main/incident-tickets/SOC-003.md">Incident ticket</a>
+          </div>
           <details>
-            <summary>Case note · Nested PowerShell</summary>
-            <p>PowerShell launched a second PowerShell process. I used Sysmon Event ID 1 to trace the parent and child, then matched the command to my test marker. I closed the alert as authorized lab activity.</p>
-            <div class="resources">
-              <a href="https://github.com/0xBokare/soc-threat-detection-lab/blob/main/investigations/03-powershell-execution/README.md">Investigation</a>
-              <a href="https://github.com/0xBokare/soc-threat-detection-lab/blob/main/incident-tickets/SOC-003.md">Ticket SOC-003</a>
-            </div>
+            <summary>Why I closed the PowerShell alert</summary>
+            <p>Sysmon Event ID 1 showed one PowerShell process starting another. The child’s command line contained the marker from my test. I closed the alert as authorized lab activity.</p>
           </details>
         </article>
         <article>
@@ -79,7 +78,7 @@
               <path fill="#232039" d="M1 6h14v7H1zM2 4h1v1H2zM4 4h1v1H4z"/>
               <path fill="currentColor" d="M3 7h1v1H3zM4 8h1v1H4zM5 9h1v1H5zM4 10h1v1H4zM3 11h1v1H3zM7 11h4v1H7z"/>
             </svg>
-            <span><strong>Bowl Browser</strong>I built a Chromium browser for Linux with tools to inspect network requests and automate browser tasks.</span>
+            <span><strong>Bowl Browser</strong>A Chromium browser I built for Linux to inspect network requests and automate workflows.</span>
             <span aria-hidden="true">↗</span>
           </a>
           <div class="resources">
@@ -89,44 +88,47 @@
         </article>
       </section>
       <!-- Optional stats: GitHub followers · GITHUB_COUNT | X followers · X_COUNT -->
-      <nav aria-label="Profiles and contact">
-        <a href="https://github.com/0xBokare">
-          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill-rule="evenodd">
-            <path d="M2 1h2v1h2v1h4V2h2V1h2v5h1v4h-1v1h-2v1h-2v4H6v-2H3v-1H2v-2H0v-1h3v1h1v1h2v-1H3v-1H2V9H1V6h1Z M4 6v3h2V6Z M10 6v3h2V6Z"/>
-          </svg>
-          GitHub
-        </a>
-        <a href="https://www.linkedin.com/in/0xBokare/">
-          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
-            <path d="M1 1h3v3H1zM1 6h3v9H1zM6 6h3v1h1V6h4v1h1v8h-3V9H9v6H6z"/>
-          </svg>
-          LinkedIn
-        </a>
-        <a href="https://tryhackme.com/p/0xBokare">
-          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill-rule="evenodd">
-            <path d="M1 6h2V4h2V2h5v1h2v2h2v2h2v5h-2v2H2v-2H0V7h1Z M2 8v4h12V8h-2V6h-2V4H6v2H5v2Z M5 9h1v2H5Z M8 8h1v3H8Z M11 9h1v2h-1Z"/>
-          </svg>
-          TryHackMe
-        </a>
-        <a href="https://www.instagram.com/0xBokare/">
-          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill-rule="evenodd">
-            <path d="M3 0h10v1h2v2h1v10h-1v2h-2v1H3v-1H1v-2H0V3h1V1h2Z M3 2v1H2v10h1v1h10v-1h1V3h-1V2Z M6 4h4v1h1v1h1v4h-1v1h-1v1H6v-1H5v-1H4V6h1V5h1Z M6 6v4h4V6Z M11 3h2v2h-2Z"/>
-          </svg>
-          Instagram
-        </a>
-        <a href="https://x.com/0xBokare">
-          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill-rule="evenodd">
-            <path d="M0 1h5l4 5 4-5h3l-6 7 6 7h-5L7 10l-4 5H0l6-7Z M3 2l9 12h1L4 2Z"/>
-          </svg>
-          X
-        </a>
-        <a href="mailto:l1acker03@gmail.com">
-          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill-rule="evenodd">
-            <path d="M0 2h16v12H0Z M3 4l5 4 5-4Z M2 6v6h12V6l-6 5Z"/>
-          </svg>
-          Email
-        </a>
-      </nav>
+      <footer>
+        <p class="role">Open to SOC analyst internships and junior roles</p>
+        <nav aria-label="Profiles and contact">
+          <a href="https://github.com/0xBokare">
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill-rule="evenodd">
+              <path d="M2 1h2v1h2v1h4V2h2V1h2v5h1v4h-1v1h-2v1h-2v4H6v-2H3v-1H2v-2H0v-1h3v1h1v1h2v-1H3v-1H2V9H1V6h1Z M4 6v3h2V6Z M10 6v3h2V6Z"/>
+            </svg>
+            GitHub
+          </a>
+          <a href="https://www.linkedin.com/in/0xBokare/">
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M1 1h3v3H1zM1 6h3v9H1zM6 6h3v1h1V6h4v1h1v8h-3V9H9v6H6z"/>
+            </svg>
+            LinkedIn
+          </a>
+          <a href="https://tryhackme.com/p/0xBokare">
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill-rule="evenodd">
+              <path d="M1 6h2V4h2V2h5v1h2v2h2v2h2v5h-2v2H2v-2H0V7h1Z M2 8v4h12V8h-2V6h-2V4H6v2H5v2Z M5 9h1v2H5Z M8 8h1v3H8Z M11 9h1v2h-1Z"/>
+            </svg>
+            TryHackMe
+          </a>
+          <a href="https://www.instagram.com/0xBokare/">
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill-rule="evenodd">
+              <path d="M3 0h10v1h2v2h1v10h-1v2h-2v1H3v-1H1v-2H0V3h1V1h2Z M3 2v1H2v10h1v1h10v-1h1V3h-1V2Z M6 4h4v1h1v1h1v4h-1v1h-1v1H6v-1H5v-1H4V6h1V5h1Z M6 6v4h4V6Z M11 3h2v2h-2Z"/>
+            </svg>
+            Instagram
+          </a>
+          <a href="https://x.com/0xBokare">
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill-rule="evenodd">
+              <path d="M0 1h5l4 5 4-5h3l-6 7 6 7h-5L7 10l-4 5H0l6-7Z M3 2l9 12h1L4 2Z"/>
+            </svg>
+            X
+          </a>
+          <a href="mailto:l1acker03@gmail.com">
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill-rule="evenodd">
+              <path d="M0 2h16v12H0Z M3 4l5 4 5-4Z M2 6v6h12V6l-6 5Z"/>
+            </svg>
+            Email
+          </a>
+        </nav>
+      </footer>
     </div>
   </main>
 </body>
