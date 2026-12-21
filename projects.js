@@ -18,11 +18,14 @@ function setupProject(article) {
   }
 
   function pose(x) {
-    const angle = Math.max(-9, Math.min(9, x / deck.clientWidth * 12));
-    return 'translateX(' + x + 'px) rotate(' + angle + 'deg)';
+    const fraction = Math.max(-1, Math.min(1, x / deck.clientWidth));
+    const lift = Math.min(1, Math.abs(fraction) * 5);
+    return `translate3d(${x}px, ${-9 * lift}px, ${48 * lift}px) rotateY(${-14 * fraction}deg) rotateZ(${9 * fraction}deg)`;
   }
 
+  let flight;
   function stopMotion() {
+    deck.classList.remove('throwing');
     for (const animation of deck.getAnimations({ subtree: true })) animation.cancel();
   }
 
@@ -36,16 +39,26 @@ function setupProject(article) {
     if (restoreFocus) pages[index].querySelector('a').focus({ preventScroll: true });
     if (reducedMotion.matches) return;
 
-    // Keep the outgoing sheet above the next one until it clears the slot.
-    old.animate([
-      { transform: pose(offset), visibility: 'visible', zIndex: 2 },
-      { transform: pose(-step * deck.clientWidth * 1.15), visibility: 'visible', zIndex: 2 }
-    ], { duration: 285, easing: 'cubic-bezier(.3,.05,.26,1)' });
-    if (offset) return;
-    pages[index].animate([
-      { transform: 'translateX(' + step * 12 + '%) scale(.96)', opacity: .45 },
-      { transform: 'none', opacity: 1 }
-    ], { duration: 320, easing: 'ease-out' });
+    // Project the outgoing sheet toward the viewer before it clears the card.
+    const width = deck.clientWidth;
+    const distance = Math.max(width * 1.35, Math.abs(offset) + width * .8);
+    const shadow = '0 18px 36px #0008';
+    deck.classList.add('throwing');
+    flight = old.animate([
+      { transform: pose(offset), opacity: 1, boxShadow: offset ? shadow : 'none' },
+      { transform: pose(offset - step * width * .25), opacity: 1, boxShadow: shadow, offset: .36 },
+      { transform: pose(-step * distance), opacity: 0, boxShadow: shadow }
+    ].map(frame => ({ ...frame, zIndex: 3, visibility: 'visible' })),
+    { duration: offset ? 320 : 420, easing: 'cubic-bezier(.25,.55,.45,1)' });
+    flight.onfinish = event => {
+      if (event.target === flight) deck.classList.remove('throwing');
+    };
+    if (!offset) {
+      pages[index].animate([
+        { transform: 'translateZ(-25px)', opacity: .65 },
+        { transform: 'none', opacity: 1 }
+      ], { duration: 300, easing: 'ease-out' });
+    }
   }
 
   previous.onclick = () => turn(-1);
@@ -108,3 +121,29 @@ function setupProject(article) {
 }
 
 document.querySelectorAll('article').forEach(setupProject);
+
+// A percentile is distinct from a leaderboard position. Never infer it from rank.
+async function loadRanking() {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 5000);
+  try {
+    const response = await fetch('https://tryhackme.com/api/v2/public-profile?username=0xBokare', {
+      credentials: 'omit', referrerPolicy: 'no-referrer', signal: controller.signal
+    });
+    if (!response.ok) return;
+    const { data } = await response.json();
+    if (data?.username?.toLowerCase() !== '0xbokare') return;
+    const value = String(data.topPercentage ?? '').trim().replace(/%$/, '');
+    if (!/^\d{1,3}(?:\.\d+)?$/.test(value)) return;
+    const percent = Number(value);
+    if (percent > 0 && percent <= 100) {
+      document.getElementById('ranking').textContent = ' Top ' + percent + '%';
+    }
+  } catch {
+    // The profile link remains useful offline and when cross-origin reads are blocked.
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+loadRanking();
