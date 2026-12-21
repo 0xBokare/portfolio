@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#0c0f17">
   <title>0xBokare · SOC Analyst Portfolio</title>
   <meta name="description" content="Explore 0xBokare’s security operations portfolio, including five SOC lab investigations, incident tickets and the Bowl browser.">
-  <link rel="stylesheet" href="style.css?v=6">
-  <script defer src="projects.js?v=6"></script>
+  <link rel="stylesheet" href="style.css?v=7">
+  <script defer src="projects.js?v=7"></script>
 </head>
 <body>
   <main>
@@ -50,7 +50,7 @@
         </a>
         <div>
           <h1>0xBokare</h1>
-          <p>Security Operations <span aria-hidden="true">·</span> <a id="training" href="https://tryhackme.com/p/0xBokare">TryHackMe<span id="ranking"></span></a></p>
+          <p>Security Operations <span aria-hidden="true">·</span> <a id="training" href="https://tryhackme.com/p/0xBokare">TryHackMe <strong>Top 10%</strong></a></p>
         </div>
       </header>
       <p class="bio">I triage Wazuh alerts and investigate endpoint and network activity with Sysmon and Suricata.</p>
@@ -69,21 +69,25 @@
             </div>
           </div>
           <div class="deck">
-            <div class="sheet">
-              <p>Five lab investigations with raw alerts, timelines and incident tickets.</p>
-              <a href="https://github.com/0xBokare/soc-threat-detection-lab">Explore lab ↗</a>
+            <div class="sheet overview">
+              <p>I built a lab to investigate Windows, Linux and network alerts across five test cases.</p>
+              <a href="https://github.com/0xBokare/soc-threat-detection-lab"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" fill-rule="evenodd"><path d="M2 1h2v1h2v1h4V2h2V1h2v5h1v4h-1v1h-2v1h-2v4H6v-2H3v-1H2v-2H0v-1h3v1h1v1h2v-1H3v-1H2V9H1V6h1Z M4 6v3h2V6Z M10 6v3h2V6Z"/></svg>View on GitHub ↗</a>
             </div>
-            <div class="sheet">
-              <p>Sysmon Event ID 1 linked PowerShell PID 7380 to its child process, PID 7396.</p>
-              <a href="https://github.com/0xBokare/soc-threat-detection-lab/blob/main/investigations/03-powershell-execution/README.md">View evidence ↗</a>
+            <div class="sheet skills">
+              <div class="row"><strong>Skills applied</strong><a href="https://github.com/0xBokare/soc-threat-detection-lab/blob/main/investigations/01-network-icmp-detection/README.md">ICMP case ↗</a></div>
+              <ul><li>Wazuh triage</li><li>Sysmon analysis</li><li>Suricata rules</li><li>Incident reporting</li></ul>
             </div>
-            <div class="sheet">
-              <p>I closed the PowerShell alert after matching the command to my lab test.</p>
-              <a href="https://github.com/0xBokare/soc-threat-detection-lab/blob/main/incident-tickets/SOC-003.md">Read ticket ↗</a>
+            <div class="sheet evidence">
+              <p>Sysmon showed PowerShell launching a child process. A test marker confirmed it was authorized.</p>
+              <div class="links"><a href="https://github.com/0xBokare/soc-threat-detection-lab/blob/main/investigations/03-powershell-execution/README.md">Investigation ↗</a><a href="https://github.com/0xBokare/soc-threat-detection-lab/blob/main/incident-tickets/SOC-003.md">Incident ticket ↗</a></div>
             </div>
-            <div class="sheet">
-              <p>I filtered on Suricata SID 1000001 to isolate ICMP echo requests.</p>
-              <a href="https://github.com/0xBokare/soc-threat-detection-lab/blob/main/investigations/01-network-icmp-detection/README.md">View case ↗</a>
+            <div class="sheet repo" data-repo="soc-threat-detection-lab">
+              <a href="https://github.com/0xBokare/soc-threat-detection-lab"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" fill-rule="evenodd"><path d="M2 1h2v1h2v1h4V2h2V1h2v5h1v4h-1v1h-2v1h-2v4H6v-2H3v-1H2v-2H0v-1h3v1h1v1h2v-1H3v-1H2V9H1V6h1Z M4 6v3h2V6Z M10 6v3h2V6Z"/></svg>0xBokare/soc-threat-detection-lab ↗</a>
+              <div class="links">
+                <a href="https://github.com/0xBokare/soc-threat-detection-lab/stargazers">☆ <span data-stars>Stars</span></a>
+                <a href="https://github.com/0xBokare/soc-threat-detection-lab/forks"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="4" cy="3" r="2"/><circle cx="12" cy="3" r="2"/><circle cx="8" cy="13" r="2"/><path d="M4 5v3h8V5M8 8v3"/></svg><span data-forks>Forks</span></a>
+                <a href="https://github.com/0xBokare/soc-threat-detection-lab/commits/main/">Commits ↗</a>
+              </div>
             </div>
           </div>
         </article>
@@ -97,22 +101,30 @@
             <h2>Bowl Browser</h2>
             <div class="controls" hidden>
               <button type="button" aria-label="Previous Bowl page">‹</button>
-              <span class="count" aria-live="polite" aria-atomic="true">1 / 3</span>
+              <span class="count" aria-live="polite" aria-atomic="true">1 / 4</span>
               <button type="button" aria-label="Next Bowl page">›</button>
             </div>
           </div>
           <div class="deck">
-            <div class="sheet">
-              <p>I built Bowl for Linux to inspect web traffic and automate tasks in Chromium.</p>
-              <a href="https://github.com/0xBokare/Bowl">Explore Bowl ↗</a>
+            <div class="sheet overview">
+              <p>I built a Chromium browser for Linux with a terminal and a workflow editor.</p>
+              <a href="https://github.com/0xBokare/Bowl"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" fill-rule="evenodd"><path d="M2 1h2v1h2v1h4V2h2V1h2v5h1v4h-1v1h-2v1h-2v4H6v-2H3v-1H2v-2H0v-1h3v1h1v1h2v-1H3v-1H2V9H1V6h1Z M4 6v3h2V6Z M10 6v3h2V6Z"/></svg>View on GitHub ↗</a>
             </div>
-            <div class="sheet">
-              <p>The network inspector filters requests by method, status and resource type.</p>
-              <a href="https://github.com/0xBokare/Bowl/blob/main/docs/network-inspector.md">View guide ↗</a>
+            <div class="sheet skills">
+              <div class="row"><strong>Skills applied</strong><a href="https://github.com/0xBokare/Bowl/blob/main/docs/alpha/start.md">Bowl handbook ↗</a></div>
+              <ul><li>TypeScript</li><li>Electron</li><li>Network inspection</li><li>Web automation</li></ul>
             </div>
-            <div class="sheet">
-              <p>Bowl is an unsigned Linux alpha. I recommend testing with disposable profiles.</p>
-              <a href="https://github.com/0xBokare/Bowl/blob/main/SECURITY.md">Security policy ↗</a>
+            <div class="sheet evidence">
+              <p>Bowl’s network inspector filters requests by method, status and resource type.</p>
+              <div class="links"><a href="https://github.com/0xBokare/Bowl/blob/main/docs/network-inspector.md">Inspector guide ↗</a><a href="https://github.com/0xBokare/Bowl/blob/main/SECURITY.md">Security policy ↗</a></div>
+            </div>
+            <div class="sheet repo" data-repo="Bowl">
+              <a href="https://github.com/0xBokare/Bowl"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" fill-rule="evenodd"><path d="M2 1h2v1h2v1h4V2h2V1h2v5h1v4h-1v1h-2v1h-2v4H6v-2H3v-1H2v-2H0v-1h3v1h1v1h2v-1H3v-1H2V9H1V6h1Z M4 6v3h2V6Z M10 6v3h2V6Z"/></svg>0xBokare/Bowl ↗</a>
+              <div class="links">
+                <a href="https://github.com/0xBokare/Bowl/stargazers">☆ <span data-stars>Stars</span></a>
+                <a href="https://github.com/0xBokare/Bowl/forks"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="4" cy="3" r="2"/><circle cx="12" cy="3" r="2"/><circle cx="8" cy="13" r="2"/><path d="M4 5v3h8V5M8 8v3"/></svg><span data-forks>Forks</span></a>
+                <a href="https://github.com/0xBokare/Bowl/commits/main/">Commits ↗</a>
+              </div>
             </div>
           </div>
         </article>
