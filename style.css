@@ -67,17 +67,33 @@ nav {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: .25rem .75rem;
+  gap: .5rem .3rem;
   padding-top: .85rem;
   border-top: 2px dotted var(--line);
   color: #cfdaeb;
-  font-size: .84rem;
+  font-size: .78rem;
 }
-nav a { padding-block: .32rem }
+nav a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  min-width: 44px;
+  min-height: 48px;
+  padding: .2rem 0;
+}
+nav svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+  color: #b9adff;
+}
+nav a:is(:hover,:focus-visible) svg { color: var(--mint) }
 nav a:is(:hover,:focus-visible), .project:is(:hover,:focus-visible) strong { color: var(--mint); text-decoration: underline; text-underline-offset: .24em }
 a:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px }
 @media (max-width: 24rem) {
-  nav { justify-content: center; gap: .25rem 1rem }
+  nav { justify-content: center; gap: .6rem 1.4rem }
   header { gap: .75rem }
   img { width: 72px; height: 72px }
   h1 { font-size: 1.4rem }
